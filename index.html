@@ -884,7 +884,7 @@ const target=()=>spot;
 const draw=()=>{
   if(!W)return;
   const ch=cw/1.62,R=ch*FAN/(2*Math.sin(STEP/2)),small=false;
-  const cx=Math.max(W*.71,W/2+74+cw/2),cy=H/2+32;
+  const cx=Math.max(W*.71,W/2+74+cw/2),cy=H/2;
   cards.forEach((c,i)=>{
     const o=((i-cur+n/2)%n+n)%n-n/2,a=o*STEP;
     const fade=Math.max(0,Math.min(1,(3.55-Math.abs(o))/.6));c.style.opacity=fade;c.style.visibility=fade<.01?'hidden':'visible';c.style.pointerEvents=fade<.5?'none':'';
@@ -1009,7 +1009,7 @@ let spinning=0;
 (()=>{const st=document.getElementById('stage'),b=document.getElementById('spinw'),say=st&&st.querySelector('.say');if(!st||!b||!say)return;
  st.append(b);b.classList.add('hub');
  const place=()=>{const W=st.clientWidth,H=st.clientHeight,c=st.querySelector('.card');if(!W||!c)return;const cw=c.offsetWidth,small=false;
-  const s=b.offsetWidth||62,x=Math.round(W/2-s/2),y=Math.round(H/2+32-s/2);
+  const s=b.offsetWidth||62,x=Math.round(W/2-s/2),y=Math.round(H/2-s/2);
   b.style.left=x+'px';b.style.top=y+'px';
   say.style.maxWidth='';const l=(say.getBoundingClientRect().left-st.getBoundingClientRect().left)/(parseFloat(getComputedStyle(document.documentElement).zoom)||1),room=x-14-l;if(room<say.offsetWidth)say.style.maxWidth=Math.max(240,room)+'px'};
  new ResizeObserver(place).observe(st);addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);place()})();
